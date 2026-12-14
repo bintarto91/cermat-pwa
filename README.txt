@@ -1,5 +1,7 @@
 CERMAT — APLIKASI WEB / PWA (MVP FASE 3)
 ==========================================
+ALAMAT LIVE: https://bintarto91.github.io/cermat-pwa/  (GitHub Pages, HTTPS)
+
 
 CARA MENJALANKAN
 1. Disarankan lewat server statis agar PWA (service worker + install) aktif:
