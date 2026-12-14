@@ -39,3 +39,17 @@ REFERENSI MATERI
 - Daftar lengkap & pemetaan 31 bab: Fase_4_Produksi_Konten/Daftar_Referensi_CERMAT.xlsx
   dan Daftar_Referensi_per_Bab_CERMAT.docx/pdf.
 - Referensi adalah dasar edukasi umum; semua bab tetap DRAFT v1 sampai review ahli.
+
+STATUS AKHIR — 14 DESEMBER 2026
+================================
+SELESAI untuk cakupan MVP/PWA:
+- 11 menu/view, 8 modul, 31 bab, 16 kuis, forum, konsultasi, chatbot, jadwal, admin
+- 31 bab memuat 2 rujukan; menu Profil -> Daftar referensi materi (R1-R10)
+- PWA installable (manifest + ikon), service worker cermat-v3, offline fallback
+- Live: https://bintarto91.github.io/cermat-pwa/
+- Uji internal pasca-deploy: 11/11 lolos, 0 error konsol
+
+MASIH MENUNGGU MANUSIA (tidak diklaim selesai):
+- Data survei/wawancara & validasi SRS 1.0
+- Review/paraf ahli atas 31 bab (konten masih DRAFT v1)
+- UAT remaja, kontak layanan lokal terverifikasi, tanda tangan BAST

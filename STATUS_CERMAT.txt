@@ -1,0 +1,23 @@
+CERMAT — STATUS PENYELESAIAN (ringkas)
+======================================
+Alamat live : https://bintarto91.github.io/cermat-pwa/
+Repo        : https://github.com/bintarto91/cermat-pwa
+Tanggal     : 14 Desember 2026
+
+SELESAI (cakupan MVP/PWA + referensi):
+- Aplikasi web responsif/PWA, 11 menu, 8 modul, 31 bab, 16 soal kuis
+- Forum, konsultasi chat, chatbot FAQ + eskalasi, webinar/podcast, profil, admin
+- 10 referensi resmi (WHO + regulasi) terpasang di setiap bab dan menu khusus
+- Manifest + 4 ikon, service worker cermat-v3, mode offline, kontrol privasi
+- Hosting GitHub Pages dengan HTTPS, smoke test 11/11 lolos
+
+BELUM SELESAI (membutuhkan orang/data nyata, sengaja tidak dikarang):
+- Survei remaja & wawancara ahli -> SRS 1.0 final + paraf pembimbing
+- Review ahli & persetujuan per modul (31 bab masih DRAFT v1)
+- UAT remaja di perangkat nyata
+- Kontak layanan lokal terverifikasi
+- Penandatanganan BAST
+
+Dokumen lengkap ada di workspace proyek: STATUS_SELESAI_CERMAT.txt,
+Checklist_Penyelesaian_CERMAT.xlsx, SRS_CERMAT_0.3_Asumsi_Dan_Referensi.docx,
+Daftar_Referensi_CERMAT.xlsx, BAST_CERMAT_Siap_Tanda_Tangan.docx.
