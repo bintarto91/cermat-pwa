@@ -15,7 +15,7 @@ CARA MENJALANKAN
 YANG SUDAH LENGKAP
 - 8 modul, 31 bab, 16 soal kuis (2 per modul), forum, konsultasi chat, chatbot FAQ + eskalasi tiket,
   webinar, podcast, profil, panel admin demo.
-- PWA: manifest dengan ikon 192/512 + maskable, service worker cache versi cermat-v2,
+- PWA: manifest dengan ikon 192/512 + maskable, service worker cache versi cermat-v3,
   offline fallback ke halaman utama, notifikasi saat versi baru tersedia, tombol perbarui.
 - Status jaringan (online/offline), aria-label pada navigasi, pesan untuk browser tanpa JavaScript.
 - Kontrol privasi di Profil: unduh salinan data, hapus data perangkat, keluar cepat.
