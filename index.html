@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e6b7a">
+<title>CERMAT — MVP Web/PWA (Fase 3)</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CERMAT">
+<meta name="description" content="Edukasi kesehatan reproduksi remaja — aplikasi web yang bisa dipasang ke layar utama.">
+<style>
+:root{--teal:#0e6b7a;--teald:#0a4a55;--light:#e6f2f4;--gold:#fff3d6;--ink:#222;--mut:#666;--line:#bcd7dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#dcebee;color:var(--ink)}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;background:#f7fbfc;box-shadow:0 0 24px rgba(0,0,0,.15);padding-bottom:86px}
+header.top{background:var(--teal);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:5}
+header.top h1{font-size:19px;margin:2px 0}header.top p{margin:0;font-size:12.5px;opacity:.9}
+.badge{display:inline-block;background:var(--gold);color:#7a5a00;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;margin-top:6px}
+main{padding:16px}.view{display:none}.view.active{display:block}
+h2{font-size:19px;margin:18px 0 8px;color:var(--teald)}h3{font-size:16px;margin:14px 0 6px;color:var(--teald)}
+p{line-height:1.55;font-size:15px}.muted{color:var(--mut);font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--teal);border:2px solid var(--teal)}.btn.block{display:block;width:100%;text-align:center}
+.bar{height:14px;background:#d9e8eb;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;cursor:pointer;width:100%}
+.mod b{color:var(--teald);font-size:14px}.mod span{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.gold{background:var(--gold)}.pill{display:inline-block;background:var(--light);color:var(--teald);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+input[type=text],input[type=password],select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:15px;margin:6px 0 12px;background:#fff}
+label{font-weight:600;font-size:14px}
+.bubble{max-width:84%;padding:10px 13px;border-radius:16px;margin:8px 0;line-height:1.45;font-size:14.5px}
+.them{background:#fff;border:1px solid var(--line)}.me{background:var(--gold);margin-left:auto}
+.chatlog{min-height:110px}.row{display:flex;gap:8px}.row input{flex:1}
+nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5}
+nav.bottom button{flex:1;background:none;border:0;padding:9px 2px;font-size:11.5px;color:var(--mut);cursor:pointer}
+nav.bottom button.on{color:var(--teal);font-weight:800}nav.bottom .ic{display:block;font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:var(--light);color:var(--teald)}
+.lesson{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+.lesson b{color:var(--teald)} .lesson span{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+.quiz label{display:block;font-weight:400;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.ok{background:#e7f6ec!important;border-color:#7bbf8a!important}.bad{background:#fdecec!important;border-color:#e08a8a!important}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:700}
+.tab.on{background:var(--teal);color:#fff}.hidden{display:none!important}.done{color:#1c7c37;font-weight:700}
+.chip{float:right;background:#fff;color:var(--teald);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.banner{padding:9px 14px;font-size:13px;text-align:center;background:var(--gold);color:#7a5a00;border-bottom:1px solid #e6cd86}
+.banner.off{background:#fdecec;color:#9b1c1c}
+.banner button{background:none;border:0;text-decoration:underline;font-weight:700;color:inherit;cursor:pointer;padding:0 4px;font-size:13px}
+.danger{background:#9b1c1c;color:#fff}
+.mini{font-size:12.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;background:#fff3d6;text-align:center">Aktifkan JavaScript untuk menggunakan CERMAT.</p></noscript>
+<div class="wrap">
+<div class="banner hidden" id="netBanner" role="status"></div>
+<div class="banner hidden" id="toast" role="status"></div>
+<div class="banner hidden" id="updateBanner" role="status">Versi baru tersedia. <button onclick="applyUpdate()">Perbarui sekarang</button></div>
+<header class="top"><h1>CERMAT</h1><p>Cerdas Reproduksi Remaja Terencana • Web Responsif/PWA</p>
+<button class="chip hidden" id="installTop" onclick="installApp()">⬇ Pasang</button>
+<span class="badge">MVP FASE 3 — konten draft v1 (menunggu review ahli), data tersimpan di perangkat ini</span></header>
+<main>
+<section class="view active" id="v-login">
+  <h2>Selamat datang</h2>
+  <p>Belajar kesehatan reproduksi dengan aman — pakai nama samaran, tanpa penilaian.</p>
+  <div class="card">
+    <label>Nama samaran</label><input type="text" id="loginName" placeholder="mis. Samaranita">
+    <label>Kata sandi (demo lokal)</label><input type="password" placeholder="••••••••">
+    <button class="btn block" onclick="login()">Masuk / Mulai (demo)</button>
+    <p class="muted" style="text-align:center">Pada versi produksi, akun diverifikasi server (FR-AUTH). Di MVP ini data hanya di localStorage browser.</p>
+  </div>
+</section>
+
+<section class="view" id="v-beranda">
+  <h2 id="greet">Halo 👋</h2>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between"><b>Progres belajarmu</b><span class="pill" id="progPill">0/31 bab</span></div>
+    <div class="bar" style="margin:10px 0"><i id="progBar" style="width:0%"></i></div>
+    <p class="muted" id="progText">Selesaikan bab pertamamu untuk memulai.</p>
+    <button class="btn" onclick="go('belajar')">Buka daftar modul</button>
+  </div>
+  <div class="card gold"><b>⏰ Pengingat in-app (demo)</b><p style="margin:6px 0">Kontrol kesehatan — Jumat 10.00. Atur di Profil.</p></div>
+  <h3>Semua modul</h3><div class="grid" id="modGrid"></div>
+</section>
+
+<section class="view" id="v-belajar">
+  <h2>Belajar</h2><p class="muted">Pilih modul, lalu bab. Konten draft v1 mengikuti Kerangka Konten (Paket B).</p>
+  <div id="belajarList"></div>
+</section>
+
+<section class="view" id="v-baca">
+  <button class="btn alt" onclick="go('belajar')">← Kembali ke daftar bab</button>
+  <div id="reader"></div>
+  <button class="btn block" id="doneBtn" onclick="markDone()">Tandai bab selesai</button>
+</section>
+
+<section class="view" id="v-kuis">
+  <h2>Kuis per Modul</h2><p class="muted">2 soal per modul (dari Bank Soal Awal). Skor terbaik tersimpan di perangkat.</p>
+  <div class="tabs" id="quizTabs"></div>
+  <div class="card quiz" id="quizBox"></div>
+  <button class="btn block" id="quizBtn" onclick="checkQuiz()">Periksa jawaban</button>
+  <div class="card hidden" id="quizResult"></div>
+</section>
+
+<section class="view" id="v-forum">
+  <h2>Forum Diskusi</h2><p class="muted">Dimoderasi. Gunakan nama samaran; jangan bagikan data pribadi.</p>
+  <div id="forumList"></div>
+  <div class="card"><label>Topik baru</label><textarea id="forumText" rows="2" placeholder="Tulis pertanyaanmu…"></textarea>
+  <button class="btn" onclick="addForum()">Kirim</button></div>
+</section>
+
+<section class="view" id="v-konsul">
+  <h2>Konsultasi Chat</h2><p><span class="pill">Jam layanan 09.00–15.00 (contoh)</span></p>
+  <div class="card chatlog" id="chatLog"><div class="bubble them">Konselor: Halo, ada yang bisa saya bantu? Percakapan ini privat (demo lokal).</div></div>
+  <div class="row"><input type="text" id="chatIn" placeholder="Tulis pesanmu…"><button class="btn" onclick="sendChat()">Kirim</button></div>
+  <h3>Chatbot FAQ</h3>
+  <div class="card chatlog" id="botLog"><div class="bubble them">Tanya hal umum, mis. “kapan pubertas”, “nyeri haid”, “apa itu consent”. Saya bukan pengganti tenaga kesehatan.</div></div>
+  <div class="row"><input type="text" id="botIn" placeholder="Tanya chatbot…"><button class="btn alt" onclick="askBot()">Tanya</button></div>
+  <p class="muted">Di luar daftar FAQ, pertanyaan diteruskan ke moderator dan tercatat sebagai tiket.</p>
+</section>
+
+<section class="view" id="v-jadwal">
+  <h2>Jadwal &amp; Podcast</h2><h3>Webinar</h3><div id="webList"></div>
+  <h3>Podcast Remaja (Season 1)</h3><div id="podList"></div>
+</section>
+
+<section class="view" id="v-profil">
+  <h2>Profil</h2>
+  <div class="card"><p><b>Nama tampil:</b> <span id="profName">—</span> (samaran)<br><b>Peran:</b> Remaja</p></div>
+  <div class="card"><h3 style="margin-top:0">Ringkasan belajar</h3><p id="profStats">—</p></div>
+  <div class="card"><h3 style="margin-top:0">Pengingat</h3>
+    <label><input type="checkbox" id="remInapp" checked> Notifikasi in-app</label><br>
+    <label><input type="checkbox" id="remEmail"> Email (fase lanjut)</label></div>
+  <div class="card"><h3 style="margin-top:0">Aplikasi &amp; data perangkat</h3>
+    <p class="mini" id="pwaStatus">Memeriksa status pemasangan…</p>
+    <button class="btn alt block" id="installBtn" onclick="installApp()">Pasang ke layar utama</button>
+    <button class="btn alt block hidden" id="updateBtn" onclick="applyUpdate()">Perbarui aplikasi</button>
+    <button class="btn alt block" style="margin-top:8px" onclick="exportData()">Unduh salinan data demo</button>
+    <button class="btn alt block" style="margin-top:8px" onclick="clearData()">Hapus data perangkat</button>
+    <button class="btn block danger" style="margin-top:8px" onclick="quickExit()">Keluar cepat</button>
+    <p class="mini" style="margin-bottom:0">Data demo hanya di perangkat ini (localStorage), belum dikirim ke server. “Keluar cepat” menutup tampilan sensitif dan kembali ke layar awal.</p>
+  </div>
+  <button class="btn alt block" onclick="go('admin')">Panel admin/konselor (demo)</button>
+  <button class="btn alt block" style="margin-top:8px" onclick="logout()">Keluar</button>
+</section>
+
+<section class="view" id="v-admin">
+  <h2>Panel Admin / Konselor (Demo)</h2>
+  <p class="muted">Status konten nyata pada MVP: seluruh bab masih <b>Draft v1</b> menunggu review ahli (FR-ADM-02) — belum ada yang berstatus terbit produksi.</p>
+  <div class="card"><table><tr><th>Modul</th><th>Bab</th><th>Status konten</th></tr><tbody id="adminRows"></tbody></table></div>
+  <div class="card"><b>Tiket chatbot tak terjawab:</b> <span id="ticketCount">0</span><br><span class="muted">Tercatat dari sesi chatbot pada perangkat ini.</span></div>
+  <button class="btn alt block" onclick="go('beranda')">Kembali ke tampilan remaja</button>
+</section>
+</main>
+
+<nav class="bottom" id="mainNav">
+  <button data-v="beranda" class="on" aria-label="Beranda" onclick="go('beranda')"><span class="ic">🏠</span>Beranda</button>
+  <button data-v="belajar" aria-label="Belajar" onclick="go('belajar')"><span class="ic">📚</span>Belajar</button>
+  <button data-v="konsul" aria-label="Konsultasi" onclick="go('konsul')"><span class="ic">💬</span>Konsul</button>
+  <button data-v="jadwal" aria-label="Jadwal" onclick="go('jadwal')"><span class="ic">🗓️</span>Jadwal</button>
+  <button data-v="profil" aria-label="Profil" onclick="go('profil')"><span class="ic">👤</span>Profil</button>
+</nav>
+</div>
+<script>
+const DATA = {"modules": [{"no": 1, "title": "Mengenal Tubuh & Pubertas", "lessons": [{"code": "1.1", "title": "Apa itu pubertas?", "paras": ["Pada bab ini kamu akan mempelajari apa itu pubertas?. Pubertas adalah masa peralihan menuju kedewasaan; waktu mulai berbeda-beda dan itu normal.", "Pubertas adalah proses bertahap menuju kedewasaan. Perubahan yang terjadi pada tubuh dan emosi sangat beragam antarremaja — ada yang lebih cepat, ada yang lebih lambat — dan keberagaman itu normal. Bab-bab pada modul ini membantu memahami perubahan tersebut, mengenali tanda yang normal dan yang perlu diperiksakan, serta menerapkan kebiasaan merawat diri sehari-hari."], "points": ["Pubertas adalah masa peralihan menuju kedewasaan; waktu mulai berbeda-beda dan itu normal.", "Tujuan belajar bab ini: menjelaskan pengertian pubertas dan variasi usia mulai yang normal.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Refleksi: mitos vs fakta", "format": "Teks + infografis"}, {"code": "1.2", "title": "Perubahan tubuh & emosi: mana yang normal?", "paras": ["Pada bab ini kamu akan mempelajari perubahan tubuh & emosi: mana yang normal?. Perubahan fisik dan emosi beragam; tanda bahaya perlu bantuan tenaga kesehatan.", "Pubertas adalah proses bertahap menuju kedewasaan. Perubahan yang terjadi pada tubuh dan emosi sangat beragam antarremaja — ada yang lebih cepat, ada yang lebih lambat — dan keberagaman itu normal. Bab-bab pada modul ini membantu memahami perubahan tersebut, mengenali tanda yang normal dan yang perlu diperiksakan, serta menerapkan kebiasaan merawat diri sehari-hari."], "points": ["Perubahan fisik dan emosi beragam; tanda bahaya perlu bantuan tenaga kesehatan.", "Tujuan belajar bab ini: membedakan perubahan normal dari tanda yang perlu diperiksakan.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Daftar periksa tanda bahaya", "format": "Teks + video pendek"}, {"code": "1.3", "title": "Merawat diri selama pubertas", "paras": ["Pada bab ini kamu akan mempelajari merawat diri selama pubertas. Kebiasaan harian sederhana mendukung kesehatan selama masa pubertas.", "Pubertas adalah proses bertahap menuju kedewasaan. Perubahan yang terjadi pada tubuh dan emosi sangat beragam antarremaja — ada yang lebih cepat, ada yang lebih lambat — dan keberagaman itu normal. Bab-bab pada modul ini membantu memahami perubahan tersebut, mengenali tanda yang normal dan yang perlu diperiksakan, serta menerapkan kebiasaan merawat diri sehari-hari."], "points": ["Kebiasaan harian sederhana mendukung kesehatan selama masa pubertas.", "Tujuan belajar bab ini: menerapkan kebersihan, tidur, gizi, dan aktivitas fisik yang seimbang.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Checklist kebiasaan harian", "format": "Teks + checklist visual"}]}, {"no": 2, "title": "Kesehatan Reproduksi & Kebersihan Diri", "lessons": [{"code": "2.1", "title": "Anatomi dasar sistem reproduksi", "paras": ["Pada bab ini kamu akan mempelajari anatomi dasar sistem reproduksi. Istilah anatomi yang benar membantu memahami kesehatan reproduksi.", "Memahami tubuh dengan istilah yang benar adalah langkah awal menjaga kesehatan reproduksi. Modul ini membahas anatomi dasar secara edukatif, siklus menstruasi dan kebersihan yang benar, mitos yang sering keliru, serta tanda-tanda keluhan yang memerlukan pemeriksaan ke layanan kesehatan."], "points": ["Istilah anatomi yang benar membantu memahami kesehatan reproduksi.", "Tujuan belajar bab ini: menyebutkan organ reproduksi utama dan fungsinya dengan istilah yang benar.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Label diagram interaktif", "format": "Teks + diagram edukatif"}, {"code": "2.2", "title": "Menstruasi: siklus, produk kebersihan & tanda bahaya", "paras": ["Pada bab ini kamu akan mempelajari menstruasi: siklus, produk kebersihan & tanda bahaya. Siklus tiap orang berbeda; ganti produk kebersihan secara teratur dan periksa bila nyeri hebat/darah berlebihan.", "Memahami tubuh dengan istilah yang benar adalah langkah awal menjaga kesehatan reproduksi. Modul ini membahas anatomi dasar secara edukatif, siklus menstruasi dan kebersihan yang benar, mitos yang sering keliru, serta tanda-tanda keluhan yang memerlukan pemeriksaan ke layanan kesehatan."], "points": ["Siklus tiap orang berbeda; ganti produk kebersihan secara teratur dan periksa bila nyeri hebat/darah berlebihan.", "Tujuan belajar bab ini: menjelaskan siklus menstruasi, cara menjaga kebersihan, dan kapan harus periksa.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Kalender siklus sederhana", "format": "Teks + ilustrasi + video"}, {"code": "2.3", "title": "Kebersihan organ reproduksi & mitos keliru", "paras": ["Pada bab ini kamu akan mempelajari kebersihan organ reproduksi & mitos keliru. Bersihkan bagian luar saja; praktik ‘pembersihan bagian dalam’ dan produk berparfum dapat mengiritasi.", "Memahami tubuh dengan istilah yang benar adalah langkah awal menjaga kesehatan reproduksi. Modul ini membahas anatomi dasar secara edukatif, siklus menstruasi dan kebersihan yang benar, mitos yang sering keliru, serta tanda-tanda keluhan yang memerlukan pemeriksaan ke layanan kesehatan."], "points": ["Bersihkan bagian luar saja; praktik ‘pembersihan bagian dalam’ dan produk berparfum dapat mengiritasi.", "Tujuan belajar bab ini: mengidentifikasi praktik kebersihan yang benar dan mitos yang berbahaya.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Game mitos vs fakta", "format": "Teks + mitos vs fakta"}, {"code": "2.4", "title": "Keluhan umum & kapan mencari bantuan", "paras": ["Pada bab ini kamu akan mempelajari keluhan umum & kapan mencari bantuan. Nyeri hebat, bau/gatal yang tidak biasa, atau perdarahan tidak normal perlu diperiksakan.", "Memahami tubuh dengan istilah yang benar adalah langkah awal menjaga kesehatan reproduksi. Modul ini membahas anatomi dasar secara edukatif, siklus menstruasi dan kebersihan yang benar, mitos yang sering keliru, serta tanda-tanda keluhan yang memerlukan pemeriksaan ke layanan kesehatan."], "points": ["Nyeri hebat, bau/gatal yang tidak biasa, atau perdarahan tidak normal perlu diperiksakan.", "Tujuan belajar bab ini: mengenali keluhan yang umum dan tanda yang memerlukan pemeriksaan segera.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Skenario: periksa atau tunggu?", "format": "Teks + skenario"}]}, {"no": 3, "title": "Hubungan Sehat, Persetujuan & Batasan Diri", "lessons": [{"code": "3.1", "title": "Ciri hubungan sehat vs tidak sehat", "paras": ["Pada bab ini kamu akan mempelajari ciri hubungan sehat vs tidak sehat. Hubungan sehat ditandai saling menghargai; kontrol, ancaman, dan rasa takut adalah tanda tidak sehat.", "Hubungan yang sehat dibangun di atas rasa hormat, komunikasi, dan persetujuan yang jelas. Modul ini membantu mengenali ciri hubungan sehat dan tidak sehat, memahami syarat persetujuan (consent), menetapkan batasan diri, dan menyelesaikan konflik tanpa kekerasan."], "points": ["Hubungan sehat ditandai saling menghargai; kontrol, ancaman, dan rasa takut adalah tanda tidak sehat.", "Tujuan belajar bab ini: membedakan perilaku menghargai dari perilaku mengontrol/menyesatkan.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Refleksi skenario hubungan", "format": "Teks + infografis"}, {"code": "3.2", "title": "Persetujuan (consent): jelas, sukarela, bisa ditarik", "paras": ["Pada bab ini kamu akan mempelajari persetujuan (consent): jelas, sukarela, bisa ditarik. Persetujuan harus jelas, sukarela, sadar, spesifik, dan dapat ditarik kapan saja; diam bukan persetujuan.", "Hubungan yang sehat dibangun di atas rasa hormat, komunikasi, dan persetujuan yang jelas. Modul ini membantu mengenali ciri hubungan sehat dan tidak sehat, memahami syarat persetujuan (consent), menetapkan batasan diri, dan menyelesaikan konflik tanpa kekerasan."], "points": ["Persetujuan harus jelas, sukarela, sadar, spesifik, dan dapat ditarik kapan saja; diam bukan persetujuan.", "Tujuan belajar bab ini: menjelaskan syarat persetujuan yang sah dalam interaksi fisik maupun digital.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Skenario persetujuan", "format": "Teks + video pendek"}, {"code": "3.3", "title": "Batasan diri & keterampilan berkata tidak", "paras": ["Pada bab ini kamu akan mempelajari batasan diri & keterampilan berkata tidak. Kamu berhak menolak; menolak dapat dilakukan dengan tegas dan sopan tanpa harus berdebat.", "Hubungan yang sehat dibangun di atas rasa hormat, komunikasi, dan persetujuan yang jelas. Modul ini membantu mengenali ciri hubungan sehat dan tidak sehat, memahami syarat persetujuan (consent), menetapkan batasan diri, dan menyelesaikan konflik tanpa kekerasan."], "points": ["Kamu berhak menolak; menolak dapat dilakukan dengan tegas dan sopan tanpa harus berdebat.", "Tujuan belajar bab ini: mempraktikkan cara menolak ajakan yang tidak nyaman secara aman.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Latihan kalimat penolakan", "format": "Teks + latihan dialog"}, {"code": "3.4", "title": "Komunikasi & menyelesaikan konflik tanpa kekerasan", "paras": ["Pada bab ini kamu akan mempelajari komunikasi & menyelesaikan konflik tanpa kekerasan. Sampaikan perasaan dengan jelas tanpa ancaman/kekerasan; bila tidak aman, cari bantuan.", "Hubungan yang sehat dibangun di atas rasa hormat, komunikasi, dan persetujuan yang jelas. Modul ini membantu mengenali ciri hubungan sehat dan tidak sehat, memahami syarat persetujuan (consent), menetapkan batasan diri, dan menyelesaikan konflik tanpa kekerasan."], "points": ["Sampaikan perasaan dengan jelas tanpa ancaman/kekerasan; bila tidak aman, cari bantuan.", "Tujuan belajar bab ini: menerapkan komunikasi asertif dan langkah menyelesaikan konflik secara aman.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Cerita bercabang konflik", "format": "Teks + cerita interaktif"}]}, {"no": 4, "title": "Mencegah Kekerasan Seksual & Mencari Bantuan", "lessons": [{"code": "4.1", "title": "Apa itu kekerasan seksual & bentuknya", "paras": ["Pada bab ini kamu akan mempelajari apa itu kekerasan seksual & bentuknya. Kekerasan seksual adalah perilaku tanpa persetujuan; korban tidak pernah salah karena pakaian/perilaku.", "Kekerasan seksual adalah perilaku tanpa persetujuan dan tidak pernah merupakan kesalahan korban. Modul ini menjelaskan bentuk-bentuknya, keselamatan digital termasuk grooming online, langkah pertama mencari bantuan yang aman, dan cara mendukung teman yang menjadi penyintas."], "points": ["Kekerasan seksual adalah perilaku tanpa persetujuan; korban tidak pernah salah karena pakaian/perilaku.", "Tujuan belajar bab ini: menyebutkan bentuk kekerasan seksual (fisik, verbal, daring, eksploitasi) dan bahwa itu bukan kesalahan korban.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Kuis mitos vs fakta", "format": "Teks + infografis"}, {"code": "4.2", "title": "Keselamatan digital & grooming online", "paras": ["Pada bab ini kamu akan mempelajari keselamatan digital & grooming online. Jangan bagikan foto/data pribadi; waspadai orang asing yang meminta kerahasiaan atau pertemuan.", "Kekerasan seksual adalah perilaku tanpa persetujuan dan tidak pernah merupakan kesalahan korban. Modul ini menjelaskan bentuk-bentuknya, keselamatan digital termasuk grooming online, langkah pertama mencari bantuan yang aman, dan cara mendukung teman yang menjadi penyintas."], "points": ["Jangan bagikan foto/data pribadi; waspadai orang asing yang meminta kerahasiaan atau pertemuan.", "Tujuan belajar bab ini: mengenali taktik grooming dan risiko berbagi foto/data pribadi secara daring.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Skenario chat aman/tidak aman", "format": "Teks + skenario daring"}, {"code": "4.3", "title": "Jika terjadi padamu atau teman: langkah pertama", "paras": ["Pada bab ini kamu akan mempelajari jika terjadi padamu atau teman: langkah pertama. Ceritakan ke orang dewasa tepercaya/layanan bantuan; simpan bukti percakapan dengan aman; keselamatan didahulukan.", "Kekerasan seksual adalah perilaku tanpa persetujuan dan tidak pernah merupakan kesalahan korban. Modul ini menjelaskan bentuk-bentuknya, keselamatan digital termasuk grooming online, langkah pertama mencari bantuan yang aman, dan cara mendukung teman yang menjadi penyintas."], "points": ["Ceritakan ke orang dewasa tepercaya/layanan bantuan; simpan bukti percakapan dengan aman; keselamatan didahulukan.", "Tujuan belajar bab ini: menjelaskan langkah aman mencari bantuan dan menjaga bukti dengan aman.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Peta bantuan (diisi lokal)", "format": "Teks + daftar bantuan"}, {"code": "4.4", "title": "Mendukung teman penyintas", "paras": ["Pada bab ini kamu akan mempelajari mendukung teman penyintas. Dengarkan tanpa menghakimi, percaya, jangan menyebarluaskan cerita, dan hubungkan ke bantuan.", "Kekerasan seksual adalah perilaku tanpa persetujuan dan tidak pernah merupakan kesalahan korban. Modul ini menjelaskan bentuk-bentuknya, keselamatan digital termasuk grooming online, langkah pertama mencari bantuan yang aman, dan cara mendukung teman yang menjadi penyintas."], "points": ["Dengarkan tanpa menghakimi, percaya, jangan menyebarluaskan cerita, dan hubungkan ke bantuan.", "Tujuan belajar bab ini: mempraktikkan cara mendengarkan dan mendukung teman tanpa menyalahkan.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Cerita: menemani teman", "format": "Teks + cerita interaktif"}]}, {"no": 5, "title": "Kehamilan Remaja & Pencegahan", "lessons": [{"code": "5.1", "title": "Bagaimana kehamilan terjadi (ilmu dasar)", "paras": ["Pada bab ini kamu akan mempelajari bagaimana kehamilan terjadi (ilmu dasar). Kehamilan terjadi bila sel telur dibuahi sperma; pemahaman prosesnya membantu pencegahan.", "Memahami bagaimana kehamilan terjadi membantu remaja mengambil keputusan yang aman. Modul ini membahas dampak kehamilan remaja bagi kesehatan dan pendidikan, pilihan pencegahan secara umum — termasuk edukasi kontrasepsi yang harus melalui konseling tenaga kesehatan — serta langkah segera mencari bantuan bila berisiko."], "points": ["Kehamilan terjadi bila sel telur dibuahi sperma; pemahaman prosesnya membantu pencegahan.", "Tujuan belajar bab ini: menjelaskan proses konsepsi secara biologis dengan bahasa yang pantas dan akurat.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Diagram urutan proses", "format": "Teks + diagram proses"}, {"code": "5.2", "title": "Dampak kehamilan remaja", "paras": ["Pada bab ini kamu akan mempelajari dampak kehamilan remaja. Kehamilan remaja berisiko lebih tinggi secara medis dan berdampak besar pada pendidikan.", "Memahami bagaimana kehamilan terjadi membantu remaja mengambil keputusan yang aman. Modul ini membahas dampak kehamilan remaja bagi kesehatan dan pendidikan, pilihan pencegahan secara umum — termasuk edukasi kontrasepsi yang harus melalui konseling tenaga kesehatan — serta langkah segera mencari bantuan bila berisiko."], "points": ["Kehamilan remaja berisiko lebih tinggi secara medis dan berdampak besar pada pendidikan.", "Tujuan belajar bab ini: menyebutkan risiko kesehatan dan dampak pendidikan/ekonomi kehamilan remaja.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Refleksi dampak", "format": "Teks + infografis data"}, {"code": "5.3", "title": "Mencegah kehamilan: pilihan & kontrasepsi (umum)", "paras": ["Pada bab ini kamu akan mempelajari mencegah kehamilan: pilihan & kontrasepsi (umum). Tidak berhubungan seksual adalah cara paling pasti mencegah kehamilan; metode kontrasepsi harus dipilih lewat konseling tenaga kesehatan, bukan rekomendasi aplikasi.", "Memahami bagaimana kehamilan terjadi membantu remaja mengambil keputusan yang aman. Modul ini membahas dampak kehamilan remaja bagi kesehatan dan pendidikan, pilihan pencegahan secara umum — termasuk edukasi kontrasepsi yang harus melalui konseling tenaga kesehatan — serta langkah segera mencari bantuan bila berisiko."], "points": ["Tidak berhubungan seksual adalah cara paling pasti mencegah kehamilan; metode kontrasepsi harus dipilih lewat konseling tenaga kesehatan, bukan rekomendasi aplikasi.", "Tujuan belajar bab ini: menjelaskan pilihan pencegahan secara umum dan pentingnya konseling tenaga kesehatan.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Tabel tanya-jawab konseling", "format": "Teks + tabel perbandingan umum"}, {"code": "5.4", "title": "Jika berisiko atau terjadi: jangan panik, cari bantuan", "paras": ["Pada bab ini kamu akan mempelajari jika berisiko atau terjadi: jangan panik, cari bantuan. Segera hubungi tenaga kesehatan/orang dewasa tepercaya; semakin cepat ditangani semakin baik pilihan dan kesehatannya.", "Memahami bagaimana kehamilan terjadi membantu remaja mengambil keputusan yang aman. Modul ini membahas dampak kehamilan remaja bagi kesehatan dan pendidikan, pilihan pencegahan secara umum — termasuk edukasi kontrasepsi yang harus melalui konseling tenaga kesehatan — serta langkah segera mencari bantuan bila berisiko."], "points": ["Segera hubungi tenaga kesehatan/orang dewasa tepercaya; semakin cepat ditangani semakin baik pilihan dan kesehatannya.", "Tujuan belajar bab ini: menjelaskan langkah segera mencari bantuan medis dan dukungan tepercaya.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Alur langkah bantuan", "format": "Teks + alur bantuan"}]}, {"no": 6, "title": "IMS: Penularan, Pencegahan & Pengobatan", "lessons": [{"code": "6.1", "title": "Apa itu IMS dan bagaimana menular?", "paras": ["Pada bab ini kamu akan mempelajari apa itu ims dan bagaimana menular?. IMS ditularkan terutama melalui kontak seksual dan darah/jarum yang tercemar; banyak yang dapat dicegah dan diobati.", "Infeksi Menular Seksual (IMS) adalah kelompok infeksi yang terutama ditularkan melalui kontak seksual. Sebagian IMS tidak menimbulkan gejala tetapi tetap dapat menular. Modul ini membahas penularan, pencegahan umum, vaksinasi melalui layanan kesehatan, serta pentingnya tes dan pengobatan yang tuntas."], "points": ["IMS ditularkan terutama melalui kontak seksual dan darah/jarum yang tercemar; banyak yang dapat dicegah dan diobati.", "Tujuan belajar bab ini: menyebutkan pengertian IMS dan jalur penularan utamanya.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Kuis jalur penularan", "format": "Teks + infografis"}, {"code": "6.2", "title": "Tanpa gejala tetap dapat menular", "paras": ["Pada bab ini kamu akan mempelajari tanpa gejala tetap dapat menular. Sebagian IMS tidak bergejala tetapi tetap dapat menular dan menimbulkan komplikasi bila tidak diobati.", "Infeksi Menular Seksual (IMS) adalah kelompok infeksi yang terutama ditularkan melalui kontak seksual. Sebagian IMS tidak menimbulkan gejala tetapi tetap dapat menular. Modul ini membahas penularan, pencegahan umum, vaksinasi melalui layanan kesehatan, serta pentingnya tes dan pengobatan yang tuntas."], "points": ["Sebagian IMS tidak bergejala tetapi tetap dapat menular dan menimbulkan komplikasi bila tidak diobati.", "Tujuan belajar bab ini: menjelaskan mengapa tidak adanya keluhan bukan berarti bebas IMS.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Mitos vs fakta IMS", "format": "Teks + mitos vs fakta"}, {"code": "6.3", "title": "Mencegah IMS", "paras": ["Pada bab ini kamu akan mempelajari mencegah ims. Menghindari perilaku berisiko dan menggunakan pengaman mengurangi risiko IMS; vaksinasi HPV/Hepatitis B tersedia melalui layanan sesuai jadwal.", "Infeksi Menular Seksual (IMS) adalah kelompok infeksi yang terutama ditularkan melalui kontak seksual. Sebagian IMS tidak menimbulkan gejala tetapi tetap dapat menular. Modul ini membahas penularan, pencegahan umum, vaksinasi melalui layanan kesehatan, serta pentingnya tes dan pengobatan yang tuntas."], "points": ["Menghindari perilaku berisiko dan menggunakan pengaman mengurangi risiko IMS; vaksinasi HPV/Hepatitis B tersedia melalui layanan sesuai jadwal.", "Tujuan belajar bab ini: menjelaskan langkah pencegahan IMS secara umum (termasuk vaksinasi sesuai layanan).", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Checklist pencegahan", "format": "Teks + tabel pencegahan"}, {"code": "6.4", "title": "Tes, pengobatan & pasangan", "paras": ["Pada bab ini kamu akan mempelajari tes, pengobatan & pasangan. Diagnosis memerlukan pemeriksaan laboratorium; obat diminum tuntas sesuai resep dan pasangan juga perlu diperiksa.", "Infeksi Menular Seksual (IMS) adalah kelompok infeksi yang terutama ditularkan melalui kontak seksual. Sebagian IMS tidak menimbulkan gejala tetapi tetap dapat menular. Modul ini membahas penularan, pencegahan umum, vaksinasi melalui layanan kesehatan, serta pentingnya tes dan pengobatan yang tuntas."], "points": ["Diagnosis memerlukan pemeriksaan laboratorium; obat diminum tuntas sesuai resep dan pasangan juga perlu diperiksa.", "Tujuan belajar bab ini: menjelaskan pentingnya tes di layanan kesehatan dan pengobatan yang tuntas.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Alur tes & pengobatan", "format": "Teks + alur layanan"}]}, {"no": 7, "title": "Kesehatan Mental, Harga Diri & Media Sosial", "lessons": [{"code": "7.1", "title": "Stres, cemas, dan suasana hati remaja", "paras": ["Pada bab ini kamu akan mempelajari stres, cemas, dan suasana hati remaja. Sedih/cemas sesekali adalah hal biasa; bila menetap dan mengganggu aktivitas, cari bantuan.", "Kesehatan mental sama pentingnya dengan kesehatan fisik. Modul ini membantu mengenali stres dan tanda yang memerlukan bantuan profesional, bersikap kritis terhadap media sosial dan citra tubuh, menghadapi tekanan sebaya, dan mengetahui cara meminta bantuan."], "points": ["Sedih/cemas sesekali adalah hal biasa; bila menetap dan mengganggu aktivitas, cari bantuan.", "Tujuan belajar bab ini: membedakan stres biasa dari tanda yang perlu bantuan profesional.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Cek diri sederhana", "format": "Teks + video pendek"}, {"code": "7.2", "title": "Harga diri & citra tubuh di media sosial", "paras": ["Pada bab ini kamu akan mempelajari harga diri & citra tubuh di media sosial. Foto media sosial adalah kurasi; bandingkan secukupnya dan batasi paparan yang membuatmu merasa buruk.", "Kesehatan mental sama pentingnya dengan kesehatan fisik. Modul ini membantu mengenali stres dan tanda yang memerlukan bantuan profesional, bersikap kritis terhadap media sosial dan citra tubuh, menghadapi tekanan sebaya, dan mengetahui cara meminta bantuan."], "points": ["Foto media sosial adalah kurasi; bandingkan secukupnya dan batasi paparan yang membuatmu merasa buruk.", "Tujuan belajar bab ini: menganalisis pengaruh media sosial terhadap citra tubuh dan harga diri.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Refleksi media sosial", "format": "Teks + diskusi terpandu"}, {"code": "7.3", "title": "Tekanan sebaya & menolak ajakan berisiko", "paras": ["Pada bab ini kamu akan mempelajari tekanan sebaya & menolak ajakan berisiko. Tekanan sebaya nyata; kamu dapat menolak dengan alasan singkat dan meninggalkan situasi yang tidak aman.", "Kesehatan mental sama pentingnya dengan kesehatan fisik. Modul ini membantu mengenali stres dan tanda yang memerlukan bantuan profesional, bersikap kritis terhadap media sosial dan citra tubuh, menghadapi tekanan sebaya, dan mengetahui cara meminta bantuan."], "points": ["Tekanan sebaya nyata; kamu dapat menolak dengan alasan singkat dan meninggalkan situasi yang tidak aman.", "Tujuan belajar bab ini: mempraktikkan strategi menolak tekanan teman sebaya.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Latihan penolakan", "format": "Teks + latihan dialog"}, {"code": "7.4", "title": "Menolong diri & meminta bantuan", "paras": ["Pada bab ini kamu akan mempelajari menolong diri & meminta bantuan. Beristirahat, bercerita pada orang tepercaya, dan menghubungi profesional adalah langkah yang kuat, bukan kelemahan.", "Kesehatan mental sama pentingnya dengan kesehatan fisik. Modul ini membantu mengenali stres dan tanda yang memerlukan bantuan profesional, bersikap kritis terhadap media sosial dan citra tubuh, menghadapi tekanan sebaya, dan mengetahui cara meminta bantuan."], "points": ["Beristirahat, bercerita pada orang tepercaya, dan menghubungi profesional adalah langkah yang kuat, bukan kelemahan.", "Tujuan belajar bab ini: menjelaskan langkah praktis menenangkan diri dan menghubungi bantuan yang tepat.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Rencana ‘siapa yang bisa kubantu hubungi’", "format": "Teks + daftar bantuan"}]}, {"no": 8, "title": "Layanan Kesehatan Remaja & Cara Mengakses Bantuan", "lessons": [{"code": "8.1", "title": "Di mana mencari bantuan?", "paras": ["Pada bab ini kamu akan mempelajari di mana mencari bantuan?. Puskesmas dan layanan ramah remaja adalah titik awal yang tepat untuk banyak keluhan.", "Mengetahui ke mana harus pergi adalah separuh dari mendapatkan bantuan. Modul ini mengenalkan layanan kesehatan ramah remaja seperti puskesmas dan layanan keluhan remaja, hak dan kerahasiaan saat berkonsultasi, cara menyiapkan diri sebelum kunjungan, serta bantuan darurat dan rujukan."], "points": ["Puskesmas dan layanan ramah remaja adalah titik awal yang tepat untuk banyak keluhan.", "Tujuan belajar bab ini: menyebutkan layanan yang dapat diakses remaja (puskesmas/PKR, BK sekolah, klinik).", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Inventaris layanan lokal (diisi tim)", "format": "Teks + peta layanan umum"}, {"code": "8.2", "title": "Saat periksa/konsultasi: hak & kerahasiaanmu", "paras": ["Pada bab ini kamu akan mempelajari saat periksa/konsultasi: hak & kerahasiaanmu. Kamu berhak bertanya, didengarkan, dan kerahasiaan dijaga sesuai aturan layanan kesehatan.", "Mengetahui ke mana harus pergi adalah separuh dari mendapatkan bantuan. Modul ini mengenalkan layanan kesehatan ramah remaja seperti puskesmas dan layanan keluhan remaja, hak dan kerahasiaan saat berkonsultasi, cara menyiapkan diri sebelum kunjungan, serta bantuan darurat dan rujukan."], "points": ["Kamu berhak bertanya, didengarkan, dan kerahasiaan dijaga sesuai aturan layanan kesehatan.", "Tujuan belajar bab ini: menjelaskan apa yang terjadi saat konsultasi dan hak kerahasiaan pasien.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Skenario kunjungan pertama", "format": "Teks + skenario konsultasi"}, {"code": "8.3", "title": "Menyiapkan diri sebelum berkonsultasi", "paras": ["Pada bab ini kamu akan mempelajari menyiapkan diri sebelum berkonsultasi. Datang dengan catatan membantu tenaga kesehatan memahami masalahmu dengan cepat.", "Mengetahui ke mana harus pergi adalah separuh dari mendapatkan bantuan. Modul ini mengenalkan layanan kesehatan ramah remaja seperti puskesmas dan layanan keluhan remaja, hak dan kerahasiaan saat berkonsultasi, cara menyiapkan diri sebelum kunjungan, serta bantuan darurat dan rujukan."], "points": ["Datang dengan catatan membantu tenaga kesehatan memahami masalahmu dengan cepat.", "Tujuan belajar bab ini: menyusun catatan keluhan, pertanyaan, dan riwayat yang perlu dibawa.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Template catatan konsultasi", "format": "Teks + template catatan"}, {"code": "8.4", "title": "Bantuan darurat & rujukan", "paras": ["Pada bab ini kamu akan mempelajari bantuan darurat & rujukan. Pada kondisi darurat utamakan keselamatan dan hubungi layanan darurat/orang dewasa terdekat segera.", "Mengetahui ke mana harus pergi adalah separuh dari mendapatkan bantuan. Modul ini mengenalkan layanan kesehatan ramah remaja seperti puskesmas dan layanan keluhan remaja, hak dan kerahasiaan saat berkonsultasi, cara menyiapkan diri sebelum kunjungan, serta bantuan darurat dan rujukan."], "points": ["Pada kondisi darurat utamakan keselamatan dan hubungi layanan darurat/orang dewasa terdekat segera.", "Tujuan belajar bab ini: menjelaskan cara mengakses bantuan darurat dan rujukan terdekat di wilayahnya.", "Ingat: informasi pada bab ini bersifat edukasi umum. Pengalaman dan kondisi setiap orang berbeda, sehingga keluhan pribadi perlu dikonsultasikan ke tenaga kesehatan."], "activity": "Kartu kontak (diisi lokal)", "format": "Teks + kartu kontak darurat"}]}], "quiz": {"1": [{"id": "Q-01", "lesson": "1.1", "q": "Pubertas dimulai pada usia yang sama untuk semua remaja.", "opts": ["Salah, waktu mulai berbeda-beda dan itu normal", "Benar, sama persis", "Hanya terjadi pada perempuan", "Terjadi dalam satu hari"], "a": 0, "e": "Pubertas adalah proses bertahap dan usia mulainya bervariasi antarindividu."}, {"id": "Q-02", "lesson": "1.3", "q": "Selama pubertas, kebiasaan yang mendukung kesehatan antara lain …", "opts": ["Kurang tidur dan melewatkan makan", "Tidur cukup, gizi seimbang, aktivitas fisik, kebersihan diri", "Hanya minum minuman manis", "Menghindari semua olahraga"], "a": 1, "e": "Pola hidup seimbang mendukung tumbuh kembang selama pubertas."}], "2": [{"id": "Q-03", "lesson": "2.2", "q": "Saat menstruasi, cara menjaga kebersihan yang benar adalah …", "opts": ["Membiarkan pembalut dipakai seharian penuh", "Menggunakan produk berparfum di bagian dalam", "Mengganti pembalut secara teratur dan mencuci tangan", "Berhenti mandi selama menstruasi"], "a": 2, "e": "Penggantian teratur dan kebersihan tangan mencegah iritasi dan infeksi."}, {"id": "Q-04", "lesson": "2.4", "q": "Nyeri menstruasi yang hebat hingga tidak dapat beraktivitas sebaiknya …", "opts": ["Dibiarkan selalu, tidak perlu periksa", "Diobati dengan obat sisa orang lain", "Dipijat keras-keras oleh teman", "Diperiksakan ke tenaga kesehatan"], "a": 3, "e": "Nyeri berat yang mengganggu aktivitas bukan hal yang harus ditahan; periksakan."}], "3": [{"id": "Q-05", "lesson": "3.2", "q": "Persetujuan (consent) yang sah harus …", "opts": ["Jelas, sukarela, sadar, dan dapat ditarik kapan saja", "Diam berarti setuju", "Cukup sekali untuk selamanya", "Dianggap ada bila pernah memberi sebelumnya"], "a": 0, "e": "Persetujuan harus aktif, spesifik, dan dapat dicabut kapan pun."}, {"id": "Q-06", "lesson": "3.1", "q": "Tanda hubungan yang tidak sehat adalah …", "opts": ["Saling menghargai", "Kontrol berlebihan dan ancaman", "Komunikasi terbuka", "Menghormati batasan pasangan"], "a": 1, "e": "Kontrol dan ancaman adalah tanda hubungan tidak sehat."}], "4": [{"id": "Q-07", "lesson": "4.1", "q": "Bila seseorang mengalami kekerasan seksual, yang benar adalah …", "opts": ["Itu kesalahan korban", "Korban harus diam saja", "Korban tidak pernah salah; pelaku yang bertanggung jawab", "Kejadian itu pasti karena pakaian korban"], "a": 2, "e": "Kekerasan seksual selalu kesalahan pelaku, bukan korban."}, {"id": "Q-08", "lesson": "4.2", "q": "Orang asing daring meminta foto pribadi dan memintamu merahasiakannya. Langkahmu …", "opts": ["Mengirim foto agar tidak marah", "Bertemu orang itu untuk memastikan", "Membagikan lokasi rumah agar dipercaya", "Berhenti berkomunikasi, simpan bukti, laporkan ke orang dewasa tepercaya"], "a": 3, "e": "Permintaan foto + kerahasiaan adalah tanda grooming; hentikan, simpan bukti, laporkan."}], "5": [{"id": "Q-09", "lesson": "5.2", "q": "Kehamilan pada remaja berisiko …", "opts": ["Berisiko lebih tinggi secara medis dan berdampak pada pendidikan", "Lebih sehat daripada kehamilan dewasa", "Tidak berdampak apa-apa", "Otomatis membuat berhenti sekolah tanpa solusi"], "a": 0, "e": "Kehamilan remaja termasuk kehamilan risiko tinggi dan berdampak besar pada pendidikan."}, {"id": "Q-10", "lesson": "5.3", "q": "Cara paling pasti mencegah kehamilan adalah …", "opts": ["Mengandalkan firasat", "Tidak berhubungan seksual", "Memakai obat sisa teman", "Menunggu gejala muncul"], "a": 1, "e": "Abstinensia adalah satu-satunya cara yang pasti; metode lain perlu konseling tenaga kesehatan."}], "6": [{"id": "Q-11", "lesson": "6.2", "q": "Tidak adanya keluhan berarti pasti bebas IMS.", "opts": ["Benar", "Benar bila sudah mandi", "Salah, sebagian IMS tidak bergejala tetapi tetap menular", "Benar bila merasa sehat"], "a": 2, "e": "Banyak IMS tanpa gejala namun tetap dapat menular dan menimbulkan komplikasi."}, {"id": "Q-12", "lesson": "6.3", "q": "Penggunaan kondom dalam kontak seksual …", "opts": ["Tidak berguna apa pun", "Menjamin bebas semua penyakit", "Menggantikan tes kesehatan", "Mengurangi risiko penularan IMS dan kehamilan"], "a": 3, "e": "Kondom mengurangi risiko IMS dan kehamilan, tetapi informasi lengkap tetap lewat konseling layanan."}], "7": [{"id": "Q-13", "lesson": "7.1", "q": "Sedih atau cemas yang menetap dan mengganggu aktivitas sebaiknya …", "opts": ["Diceritakan dan dicari bantuan profesional", "Dipendam sendiri terus", "Diabaikan karena dianggap lemah", "Dilampiaskan dengan menyakiti diri"], "a": 0, "e": "Gejala yang menetap dan mengganggu adalah sinyal mencari bantuan profesional."}, {"id": "Q-14", "lesson": "7.3", "q": "Teman mengajak melakukan hal berisiko. Respons yang aman …", "opts": ["Mengikuti agar diterima", "Menolak dengan singkat dan pergi dari situasi tidak aman", "Mengejek teman", "Diam saja dan ikut terpaksa"], "a": 1, "e": "Menolak dengan tegas-sopan dan menjauh adalah strategi aman menghadapi tekanan sebaya."}], "8": [{"id": "Q-15", "lesson": "8.1", "q": "Tempat yang tepat untuk memulai mencari bantuan keluhan kesehatan reproduksi remaja adalah …", "opts": ["Media sosial anonim", "Grup chat teman", "Puskesmas/layanan ramah remaja atau tenaga kesehatan", "Membeli obat dari iklan daring"], "a": 2, "e": "Layanan kesehatan primer/ramah remaja adalah pintu masuk yang tepat."}, {"id": "Q-16", "lesson": "8.2", "q": "Saat berkonsultasi, kamu berhak untuk …", "opts": ["Dipaksa menjawab semua pertanyaan tanpa penjelasan", "Dilarang membawa catatan", "Dipermalukan atas keluhanmu", "Bertanya, didengarkan, dan kerahasiaan dijaga"], "a": 3, "e": "Pasien berhak atas informasi, kerahasiaan, dan perlakuan yang menghormati."}]}, "faqs": [{"id": "FAQ-01", "cat": "Umum aplikasi", "q": "Apa itu CERMAT?", "a": "CERMAT adalah aplikasi web edukasi kesehatan reproduksi remaja: modul belajar, kuis, forum termoderasi, konsultasi chat, webinar, podcast, dan pengingat. Semua materi direview ahli sebelum diterbitkan.", "esc": false}, {"id": "FAQ-02", "cat": "Umum aplikasi", "q": "Apakah CERMAT aplikasi berbayar?", "a": "Tidak. Materi edukasi dan fitur inti CERMAT dapat digunakan tanpa biaya.", "esc": false}, {"id": "FAQ-03", "cat": "Umum aplikasi", "q": "Apakah saya harus mengunduh/menginstal aplikasi?", "a": "Tidak perlu. CERMAT dibuka dari browser (HP/desktop) dan dapat ditambahkan ke layar utama seperti aplikasi.", "esc": false}, {"id": "FAQ-04", "cat": "Umum aplikasi", "q": "Apakah chatbot ini dokter?", "a": "Bukan. Chatbot hanya menjawab pertanyaan umum dari daftar FAQ. Untuk keluhan pribadi, silakan konsultasi chat dengan konselor atau datang ke layanan kesehatan.", "esc": true}, {"id": "FAQ-05", "cat": "Pubertas", "q": "Kapan pubertas dimulai?", "a": "Usia mulai pubertas berbeda-beda pada tiap anak dan itu normal. Bila kamu khawatir tentang perkembanganmu, konsultasikan ke tenaga kesehatan.", "esc": false}, {"id": "FAQ-06", "cat": "Pubertas", "q": "Apakah perubahan emosi saat pubertas normal?", "a": "Perubahan suasana hati termasuk hal yang umum. Bila perasaan sedih/cemas menetap dan mengganggu aktivitas, ceritakan ke orang dewasa tepercaya atau tenaga profesional.", "esc": true}, {"id": "FAQ-07", "cat": "Menstruasi & kebersihan", "q": "Berapa kali sebaiknya mengganti pembalut?", "a": "Ganti secara teratur beberapa kali sehari, terutama bila sudah penuh atau terasa lembap, dan cuci tangan sebelum-sesudahnya. Bila ada keluhan, periksakan ke tenaga kesehatan.", "esc": false}, {"id": "FAQ-08", "cat": "Menstruasi & kebersihan", "q": "Bolehkah mandi/keramas saat menstruasi?", "a": "Boleh. Menjaga kebersihan tubuh saat menstruasi justru dianjurkan.", "esc": false}, {"id": "FAQ-09", "cat": "Menstruasi & kebersihan", "q": "Nyeri haid sangat hebat, apa yang harus dilakukan?", "a": "Nyeri hebat hingga mengganggu aktivitas perlu diperiksakan ke tenaga kesehatan untuk mengetahui penyebabnya. Jangan mengobati diri dengan obat sisa orang lain.", "esc": true}, {"id": "FAQ-10", "cat": "Kehamilan & pencegahan", "q": "Bagaimana kehamilan bisa terjadi?", "a": "Kehamilan terjadi bila sel telur dibuahi sperma. Pelajari bab Pencegahan Kehamilan di modul edukasi, dan konsultasikan pilihanmu ke tenaga kesehatan.", "esc": false}, {"id": "FAQ-11", "cat": "Kehamilan & pencegahan", "q": "Metode kontrasepsi apa yang cocok untuk saya?", "a": "Aplikasi tidak menentukan pilihan personal. Metode harus dipilih lewat konseling tenaga kesehatan berdasarkan kondisi medis dan kesiapanmu.", "esc": true}, {"id": "FAQ-12", "cat": "Kehamilan & pencegahan", "q": "Saya takut hamil, apa langkah pertamaku?", "a": "Jangan panik. Segera hubungi tenaga kesehatan atau orang dewasa tepercaya untuk mendapatkan bantuan dan informasi yang cepat dan tepat.", "esc": true}, {"id": "FAQ-13", "cat": "IMS", "q": "Apa itu IMS?", "a": "IMS adalah infeksi yang ditularkan terutama melalui kontak seksual. Sebagian IMS dapat dicegah dan diobati bila diperiksakan.", "esc": false}, {"id": "FAQ-14", "cat": "IMS", "q": "Tidak ada gejala, apakah berarti saya bebas IMS?", "a": "Tidak selalu. Sebagian IMS tidak menimbulkan gejala tetapi tetap dapat menular dan menimbulkan komplikasi. Tes di layanan kesehatan adalah cara mengetahuinya.", "esc": true}, {"id": "FAQ-15", "cat": "IMS", "q": "Bisakah IMS disembuhkan?", "a": "Sebagian IMS dapat diobati dengan obat resep dokter bila diminum tuntas; sebagian lain perlu pengelolaan jangka panjang. Periksakan diri dan jangan mengobati sendiri.", "esc": true}, {"id": "FAQ-16", "cat": "Hubungan & persetujuan", "q": "Apa itu persetujuan (consent)?", "a": "Persetujuan adalah kesepakatan yang jelas, sukarela, sadar, dan dapat ditarik kapan saja untuk aktivitas tertentu. Diam atau terpaksa bukan persetujuan.", "esc": false}, {"id": "FAQ-17", "cat": "Hubungan & persetujuan", "q": "Pacar saya memaksa, apa yang harus saya lakukan?", "a": "Kamu berhak menolak. Akhiri percakapan dengan aman, jauhi situasi yang tidak aman, dan ceritakan ke orang dewasa tepercaya. Bila ada ancaman/kekerasan, hubungi bantuan segera.", "esc": true}, {"id": "FAQ-18", "cat": "Kekerasan & bantuan", "q": "Saya mengalami kekerasan seksual, harus bagaimana?", "a": "Itu bukan salahmu. Utamakan keselamatanmu, ceritakan ke orang dewasa tepercaya atau layanan bantuan, dan simpan bukti percakapan dengan aman bila memungkinkan. Bantuan profesional tersedia.", "esc": true}, {"id": "FAQ-19", "cat": "Kekerasan & bantuan", "q": "Teman saya sedang dilecehkan daring, apa yang bisa saya lakukan?", "a": "Dengarkan tanpa menghakimi, jangan menyebarluaskan ceritanya, simpan bukti dengan aman, dan bantu hubungkan ke orang dewasa tepercaya/layanan bantuan.", "esc": true}, {"id": "FAQ-20", "cat": "Kekerasan & bantuan", "q": "Foto pribadi saya tersebar, apa langkahnya?", "a": "Tenangkan diri, jangan membayar/mengikuti ancaman pelaku, simpan bukti, laporkan kontennya pada platform, dan ceritakan ke orang dewasa tepercaya. Kamu tidak sendirian.", "esc": true}, {"id": "FAQ-21", "cat": "Konsultasi & layanan", "q": "Kapan konselor menjawab chat saya?", "a": "Balasan mengikuti jam layanan yang tercantum di aplikasi. Di luar jam itu, pertanyaanmu tersimpan dan dibalas pada jam layanan berikutnya.", "esc": false}, {"id": "FAQ-22", "cat": "Konsultasi & layanan", "q": "Di mana saya bisa periksa kesehatan reproduksi?", "a": "Mulailah dari puskesmas atau layanan ramah remaja di wilayahmu, atau konsultasikan dulu lewat chat CERMAT untuk diarahkan.", "esc": false}, {"id": "FAQ-23", "cat": "Konsultasi & layanan", "q": "Apakah konsultasi saya rahasia?", "a": "Konsultasi bersifat privat antara kamu dan konselor. Gunakan nama samaran bila lebih nyaman; data tidak dibagikan untuk tujuan lain.", "esc": false}, {"id": "FAQ-24", "cat": "Privasi & keamanan", "q": "Apakah nama asli saya terlihat di forum?", "a": "Tidak. Kamu dapat memakai nama samaran; nama asli tidak ditampilkan di forum maupun konsultasi.", "esc": false}, {"id": "FAQ-25", "cat": "Privasi & keamanan", "q": "Siapa yang bisa melihat pertanyaan saya di forum?", "a": "Pertanyaan forum terlihat pengguna lain setelah sesuai aturan komunitas dan moderasi. Untuk hal pribadi, gunakan konsultasi chat privat.", "esc": false}, {"id": "FAQ-26", "cat": "Privasi & keamanan", "q": "Saya lupa kata sandi, bagaimana?", "a": "Gunakan fitur Lupa Kata Sandi pada halaman masuk; tautan pemulihan dikirim ke email terdaftar.", "esc": false}, {"id": "FAQ-27", "cat": "Kesehatan mental", "q": "Saya merasa sedih terus-menerus, apa yang harus saya lakukan?", "a": "Bercerita pada orang dewasa tepercaya dan cari bantuan profesional bila perasaan itu menetap/mengganggu aktivitas. Bila ada keinginan menyakiti diri, segera hubungi orang terdekat/layanan darurat.", "esc": true}, {"id": "FAQ-28", "cat": "Kesehatan mental", "q": "Apakah stres saat remaja itu normal?", "a": "Stres sesekali adalah bagian normal kehidupan. Bila stres berat atau berlangsung lama, bantuan profesional dapat membantu.", "esc": false}, {"id": "FAQ-29", "cat": "Kehamilan & pencegahan", "q": "Bisakah hamil bila baru pertama kali berhubungan seksual?", "a": "Ya, kehamilan dapat terjadi sejak hubungan seksual pertama. Pencegahan perlu direncanakan sebelum, bukan mengandalkan keberuntungan.", "esc": false}, {"id": "FAQ-30", "cat": "Umum aplikasi", "q": "Informasi di aplikasi dari mana sumbernya?", "a": "Materi disusun dan ditinjau reviewer ahli kebidanan/kesehatan sebelum diterbitkan. Bila menemukan kesalahan, laporkan lewat tombol laporkan agar segera ditinjau.", "esc": false}], "podcasts": ["Ep.1 — Pubertas: Tubuhku Berubah, Itu Normal", "Ep.2 — Bicara Maskulin Sehat: Merawat Diri untuk Laki-laki", "Ep.3 — Haid Pertama: Cerita & Tips Nyaman", "Ep.4 — Mitos vs Fakta Kesehatan Reproduksi", "Ep.5 — Pacaran Sehat: Batasan & Persetujuan", "Ep.6 — Tekanan Teman, Cara Bilang Tidak", "Ep.7 — Aman di Media Sosial: Jangan Asal Kirim Foto", "Ep.8 — Kalau Temanmu Jadi Korban, Kamu Bisa Apa?", "Ep.9 — Kenapa Remaja Tidak Boleh Hamil Dulu?", "Ep.10 — IMS Itu Nyata: Tes, Bukan Tebakan", "Ep.11 — Cemas Itu Manusiawi, Minta Bantu Itu Kuat", "Ep.12 — Pertama Kali ke Puskesmas: Apa Saja?"], "webinars": ["Webinar 1 — Pubertas Sehat untuk Remaja", "Webinar 2 — Hubungan Sehat & Persetujuan", "Webinar 3 — Cegah Kekerasan Seksual di Sekolah & Daring", "Webinar 4 — Mencegah Kehamilan Remaja", "Webinar 5 — Kenali IMS, Tes dan Obati", "Webinar 6 — Sehat Mental di Era Media Sosial"]};
+const LS = {get(k,d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}}, set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let user = LS.get('cermat_user', '');
+let progress = LS.get('cermat_progress', []);
+let scores = LS.get('cermat_scores', {});
+let forums = LS.get('cermat_forum', null);
+let tickets = LS.get('cermat_tickets', 0);
+let currentLesson = null, currentQuizMod = '1';
+
+function esc(s){return String(s).replace(/</g,'&lt;')}
+function totalLessons(){return DATA.modules.reduce((a,m)=>a+m.lessons.length,0)}
+function go(v){
+  if(v==='belajar') v='belajar';
+  document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('v-'+v); if(el) el.classList.add('active');
+  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v || (v==='baca'&&b.dataset.v==='belajar') || (v==='kuis'&&b.dataset.v==='belajar')));
+  document.getElementById('mainNav').style.display=(v==='login'||v==='admin')?'none':'flex';
+  if(v==='beranda') renderHome();
+  if(v==='profil') renderProfile();
+  if(v==='admin') renderAdmin();
+  window.scrollTo({top:0});
+}
+function login(){
+  user = (document.getElementById('loginName').value.trim() || 'Samaranita');
+  LS.set('cermat_user', user); go('beranda');
+}
+function logout(){ LS.set('cermat_user',''); location.reload(); }
+function renderHome(){
+  document.getElementById('greet').textContent = 'Halo, ' + (user||'Samaranita') + ' 👋';
+  const t = totalLessons(), done = progress.length;
+  document.getElementById('progPill').textContent = done + '/' + t + ' bab';
+  document.getElementById('progBar').style.width = (t? Math.round(done/t*100):0) + '%';
+  document.getElementById('progText').textContent = done===0 ? 'Selesaikan bab pertamamu untuk memulai.' : (done>=t ? 'Semua bab selesai — ulangi kuis untuk mempertahankan skormu.' : done + ' bab selesai. Lanjutkan belajar di modul berikutnya.');
+  document.getElementById('modGrid').innerHTML = DATA.modules.map(m=>{
+    const d = m.lessons.filter(l=>progress.includes(l.code)).length;
+    return `<button class="mod" onclick="go('belajar')"><b>Modul ${m.no}. ${esc(m.title)}</b><span>${d}/${m.lessons.length} bab selesai</span></button>`;
+  }).join('');
+}
+function renderBelajar(){
+  document.getElementById('belajarList').innerHTML = DATA.modules.map(m=>
+    `<h3>Modul ${m.no}. ${esc(m.title)}</h3>` + m.lessons.map(l=>
+      `<button class="lesson" onclick="openLesson(${m.no},'${l.code}')"><b>${l.code} — ${esc(l.title)}</b><span>${esc(l.format)} ${progress.includes(l.code)?'• <span class=done>Selesai ✓</span>':''}</span></button>`).join('')
+  ).join('') +
+  `<div class="card"><b>Kuis akhir modul</b><p class="muted">2 soal per modul dari Bank Soal Awal.</p><button class="btn" onclick="go('kuis')">Buka kuis</button></div>`;
+  renderQuizTabs();
+}
+function openLesson(modNo, code){
+  const m = DATA.modules.find(x=>x.no===modNo); const l = m.lessons.find(x=>x.code===code);
+  currentLesson = l;
+  document.getElementById('reader').innerHTML =
+    `<span class="pill">Modul ${modNo} • ${l.code}</span><h2>${esc(l.title)}</h2>` +
+    l.paras.map(p=>`<div class="card"><p>${esc(p)}</p></div>`).join('') +
+    `<div class="card"><h3 style="margin-top:0">Yang perlu diingat</h3><ul>${l.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+     <p class="muted"><b>Aktivitas:</b> ${esc(l.activity)}. Aktivitas tidak mewajibkan membuka pengalaman pribadi.</p></div>`;
+  const done = progress.includes(code);
+  const btn = document.getElementById('doneBtn');
+  btn.textContent = done ? 'Bab selesai ✓' : 'Tandai bab selesai';
+  btn.disabled = done;
+  go('baca');
+}
+function markDone(){
+  if(!currentLesson) return;
+  if(!progress.includes(currentLesson.code)) progress.push(currentLesson.code);
+  LS.set('cermat_progress', progress);
+  document.getElementById('doneBtn').textContent = 'Bab selesai ✓';
+  document.getElementById('doneBtn').disabled = true;
+}
+function renderQuizTabs(){
+  document.getElementById('quizTabs').innerHTML = DATA.modules.map(m=>{
+    const best = scores[m.no];
+    return `<button class="tab ${String(m.no)===currentQuizMod?'on':''}" onclick="selectQuiz('${m.no}')">M${m.no}${best!==undefined?' • '+best+'/2':''}</button>`;
+  }).join('');
+  renderQuiz();
+}
+function selectQuiz(mod){ currentQuizMod = mod; renderQuizTabs(); }
+function renderQuiz(){
+  const items = DATA.quiz[currentQuizMod] || [];
+  const m = DATA.modules.find(x=>String(x.no)===currentQuizMod);
+  document.getElementById('quizBox').innerHTML = `<b>Modul ${m.no}. ${esc(m.title)}</b><p class="muted">Sumber: ${items.map(i=>i.lesson).join(', ')}</p>` +
+    items.map((item,i)=>`<p><b>${i+1}. ${esc(item.q)}</b></p>` + item.opts.map((o,j)=>`<label><input type="radio" name="qz${i}" value="${j}"> ${esc(o)}</label>`).join('')).join('');
+  document.getElementById('quizResult').classList.add('hidden');
+  document.getElementById('quizBtn').textContent = 'Periksa jawaban';
+}
+function checkQuiz(){
+  const items = DATA.quiz[currentQuizMod] || []; let score = 0;
+  items.forEach((item,i)=>{
+    const picked = document.querySelector(`input[name=qz${i}]:checked`);
+    document.querySelectorAll(`input[name=qz${i}]`).forEach(inp=>{
+      const lbl = inp.closest('label');
+      lbl.classList.toggle('ok', +inp.value === item.a);
+      lbl.classList.toggle('bad', !!picked && +picked.value === +inp.value && +inp.value !== item.a);
+    });
+    if(picked && +picked.value === item.a) score++;
+  });
+  const prev = scores[currentQuizMod] || 0;
+  if(score > prev){ scores[currentQuizMod] = score; LS.set('cermat_scores', scores); }
+  const res = document.getElementById('quizResult');
+  res.classList.remove('hidden');
+  res.innerHTML = `<b>Skor modul ini: ${score}/${items.length}</b> (terbaik tersimpan: ${scores[currentQuizMod]}/${items.length})` +
+    items.map((item,i)=>`<p><b>Soal ${i+1}:</b> ${esc(item.e)}</p>`).join('');
+  renderQuizTabsKeep();
+}
+function renderQuizTabsKeep(){
+  document.getElementById('quizTabs').innerHTML = DATA.modules.map(m=>{
+    const best = scores[m.no];
+    return `<button class="tab ${String(m.no)===currentQuizMod?'on':''}" onclick="selectQuiz('${m.no}')">M${m.no}${best!==undefined?' • '+best+'/2':''}</button>`;
+  }).join('');
+}
+function bubble(logId, text, mine){
+  const log=document.getElementById(logId); const d=document.createElement('div');
+  d.className='bubble '+(mine?'me':'them'); d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight;
+}
+const SEED_FORUM = [
+  ["Samaranita","Apakah wajar pubertas teman saya lebih cepat?","12 balasan • termoderasi"],
+  ["RakaS","Bagaimana cara menolak ajakan yang tidak nyaman tanpa terlihat aneh?","8 balasan"],
+  ["Nara22","Pengalaman pertama kali haid — tips dari kakak-kakak?","21 balasan"],
+];
+if(!forums){ forums = SEED_FORUM; LS.set('cermat_forum', forums); }
+function renderForum(){
+  document.getElementById('forumList').innerHTML = forums.map(f=>
+    `<div class="card"><b>${esc(f[0])}</b><p style="margin:6px 0">${esc(f[1])}</p><span class="muted">${esc(f[2])}</span></div>`).join('');
+}
+function addForum(){
+  const t=document.getElementById('forumText').value.trim(); if(!t) return;
+  forums.unshift([user||'Samaranita', t, 'Baru saja • menunggu moderasi']);
+  LS.set('cermat_forum', forums); document.getElementById('forumText').value=''; renderForum();
+}
+function sendChat(){
+  const inp=document.getElementById('chatIn'); const t=inp.value.trim(); if(!t) return;
+  bubble('chatLog','Kamu: '+t,true); inp.value='';
+  setTimeout(()=>bubble('chatLog','Konselor: Terima kasih sudah bercerita. Saya membaca pesanmu — di luar jam layanan 09.00–15.00 balasan diberikan pada jam layanan berikutnya.',false),600);
+}
+function askBot(){
+  const inp=document.getElementById('botIn'); const t=inp.value.trim().toLowerCase(); if(!t) return;
+  bubble('botLog','Kamu: '+inp.value.trim(),true); inp.value='';
+  const hit = DATA.faqs.find(f => (f.q+' '+f.cat).toLowerCase().split(/[^a-z]+/).some(w=>w.length>3 && t.includes(w)));
+  setTimeout(()=>{
+    if(hit){ bubble('botLog', hit.a + (hit.esc ? ' (Saya teruskan juga ke konselor/moderator.)' : ''), false); if(hit.esc){ tickets++; LS.set('cermat_tickets', tickets); } }
+    else { tickets++; LS.set('cermat_tickets', tickets); bubble('botLog','Pertanyaan itu belum ada di daftar FAQ saya, jadi saya teruskan ke moderator (tiket tercatat).',false); }
+  },500);
+}
+function renderProfile(){
+  document.getElementById('profName').textContent = user || 'Samaranita';
+  const q = Object.entries(scores).map(([k,v])=>`Modul ${k}: ${v}/2`).join(' • ') || 'belum ada';
+  document.getElementById('profStats').innerHTML = `Bab selesai: <b>${progress.length}/${totalLessons()}</b><br>Skor kuis terbaik: <b>${esc(q)}</b>`;
+}
+function renderAdmin(){
+  document.getElementById('adminRows').innerHTML = DATA.modules.map(m=>
+    `<tr><td>${m.no}. ${esc(m.title)}</td><td>${m.lessons.length} bab</td><td>Draft v1 — menunggu review ahli</td></tr>`).join('');
+  document.getElementById('ticketCount').textContent = tickets;
+}
+document.getElementById('webList').innerHTML = DATA.webinars.map(w=>
+  `<div class="card"><b>${esc(w)}</b><p class="muted">Sesi daring + tanya jawab • daftar (demo)</p><button class="btn alt" onclick="this.textContent='Terdaftar ✓';this.disabled=true">Daftar</button></div>`).join('');
+document.getElementById('podList').innerHTML = DATA.podcasts.map(p=>
+  `<div class="card"><b>${esc(p)}</b><p class="muted">Audio 15–20 menit • pemutar simulasi pada prototipe</p></div>`).join('');
+renderBelajar(); renderForum(); renderHome();
+if(user){ document.getElementById('loginName').value = user; }
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Enter') return;
+  if(document.activeElement.id==='chatIn') sendChat();
+  if(document.activeElement.id==='botIn') askBot();
+  if(document.activeElement.id==='loginName') login();
+});
+/* ===== PWA: pasang, perbarui, status jaringan, dan kontrol data ===== */
+let deferredPrompt = null, swReg = null, updateReady = false;
+const APP_KEYS = ['cermat_user','cermat_progress','cermat_scores','cermat_forum','cermat_tickets'];
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.remove('hidden');
+  setTimeout(()=>el.classList.add('hidden'), 4500);
+}
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function refreshInstallUI(){
+  const standalone = isStandalone();
+  ['installTop','installBtn'].forEach(id=>{
+    const b = document.getElementById(id); if(b) b.classList.toggle('hidden', standalone);
+  });
+  const st = document.getElementById('pwaStatus');
+  if(st) st.textContent = standalone
+    ? 'Aplikasi berjalan dalam mode terpasang (standalone).'
+    : (deferredPrompt ? 'Siap dipasang ke layar utama perangkat.'
+                      : 'Pasang lewat tombol ini, atau menu browser → “Tambahkan ke Layar Utama”.');
+}
+function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; refreshInstallUI(); });
+  }else{
+    toast('Buka menu browser → Tambahkan ke Layar Utama / Share → Add to Home Screen.');
+  }
+}
+function applyUpdate(){
+  if(swReg && swReg.waiting){ updateReady=true; swReg.waiting.postMessage({type:'SKIP_WAITING'}); }
+  else location.reload();
+}
+function setNet(){
+  const b = document.getElementById('netBanner');
+  if(navigator.onLine){ b.classList.add('hidden'); }
+  else { b.textContent='Sedang luring — bab yang sudah tersimpan tetap bisa dibuka.'; b.classList.remove('hidden'); b.classList.add('off'); }
+}
+function exportData(){
+  const payload = {
+    aplikasi:'CERMAT MVP', diekspor:new Date().toISOString(),
+    catatan:'Data demo pada perangkat ini; bukan data server. Bukan hasil survei dan bukan data medis.',
+    data:Object.fromEntries(APP_KEYS.map(k=>[k, LS.get(k,null)]))
+  };
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'cermat-data-perangkat.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('Salinan data demo berhasil diunduh.');
+}
+function clearData(){
+  if(!confirm('Hapus semua data demo CERMAT di perangkat ini? Progres, skor, forum, dan nama samaran akan hilang.')) return;
+  APP_KEYS.forEach(k=>localStorage.removeItem(k));
+  toast('Data dihapus. Memuat ulang…'); setTimeout(()=>location.reload(), 800);
+}
+function quickExit(){
+  ['loginName','forumText','chatIn','botIn'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  ['chatLog','botLog'].forEach(id=>{
+    const log=document.getElementById(id);
+    Array.from(log.children).slice(1).forEach(el=>el.remove());
+  });
+  go('login'); toast('Kembali ke layar awal.');
+}
+
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; refreshInstallUI(); });
+window.addEventListener('appinstalled', ()=>{ deferredPrompt=null; refreshInstallUI(); toast('CERMAT terpasang di layar utama.'); });
+window.addEventListener('online', setNet);
+window.addEventListener('offline', setNet);
+setNet(); refreshInstallUI();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', async ()=>{
+    try{
+      swReg = await navigator.serviceWorker.register('./sw.js');
+      swReg.addEventListener('updatefound', ()=>{
+        const nw = swReg.installing; if(!nw) return;
+        nw.addEventListener('statechange', ()=>{
+          if(nw.state === 'installed' && navigator.serviceWorker.controller){
+            document.getElementById('updateBanner').classList.remove('hidden');
+            document.getElementById('updateBtn').classList.remove('hidden');
+          }
+        });
+      });
+    }catch(err){ console.warn('Service worker tidak tersedia (buka lewat http/https):', err); }
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', ()=>{ if(updateReady) location.reload(); });
+}
+</script>
+</body>
+</html>

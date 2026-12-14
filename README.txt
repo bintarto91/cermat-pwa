@@ -1,0 +1,32 @@
+CERMAT — APLIKASI WEB / PWA (MVP FASE 3)
+==========================================
+
+CARA MENJALANKAN
+1. Disarankan lewat server statis agar PWA (service worker + install) aktif:
+     cd folder ini
+     py -m http.server 8000
+   lalu buka http://localhost:8000 di Chrome/Edge.
+2. Bisa juga dibuka langsung sebagai index.html, tetapi service worker tidak aktif pada file://.
+3. Untuk install: tombol "Pasang" di kanan atas / Profil → "Pasang ke layar utama",
+   atau menu browser → Tambahkan ke Layar Utama (Chrome) / Share → Add to Home Screen (iOS).
+
+YANG SUDAH LENGKAP
+- 8 modul, 31 bab, 16 soal kuis (2 per modul), forum, konsultasi chat, chatbot FAQ + eskalasi tiket,
+  webinar, podcast, profil, panel admin demo.
+- PWA: manifest dengan ikon 192/512 + maskable, service worker cache versi cermat-v2,
+  offline fallback ke halaman utama, notifikasi saat versi baru tersedia, tombol perbarui.
+- Status jaringan (online/offline), aria-label pada navigasi, pesan untuk browser tanpa JavaScript.
+- Kontrol privasi di Profil: unduh salinan data, hapus data perangkat, keluar cepat.
+
+DATA & BATASAN
+- Data demo (nama samaran, progres, skor, forum, tiket) hanya di localStorage browser perangkat ini.
+  Tidak ada akun server, tidak ada sinkronisasi antarperangkat, tidak ada notifikasi push.
+- Seluruh bab berstatus DRAFT v1 menunggu review ahli. Ini MVP, bukan aplikasi produksi medis.
+- Versi produksi multi-pengguna memerlukan backend sesuai ERD/API Fase 2 + domain dan HTTPS
+  (lihat panduan Fase 6). Belum dihitung sebagai bagian dari MVP ini.
+
+BERKAS
+- index.html      : aplikasi
+- manifest.json   : konfigurasi PWA
+- sw.js           : service worker
+- icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png : ikon
