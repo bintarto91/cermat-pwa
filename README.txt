@@ -32,3 +32,10 @@ BERKAS
 - manifest.json   : konfigurasi PWA
 - sw.js           : service worker
 - icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png : ikon
+
+REFERENSI MATERI
+- Setiap bab menampilkan 2 sumber rujukan WHO/regulasi pada kartu 'Sumber rujukan'.
+- Menu Profil → 'Daftar referensi materi' memuat 10 sumber (R1..R10).
+- Daftar lengkap & pemetaan 31 bab: Fase_4_Produksi_Konten/Daftar_Referensi_CERMAT.xlsx
+  dan Daftar_Referensi_per_Bab_CERMAT.docx/pdf.
+- Referensi adalah dasar edukasi umum; semua bab tetap DRAFT v1 sampai review ahli.

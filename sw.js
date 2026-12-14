@@ -1,5 +1,5 @@
 /* CERMAT PWA service worker — versi 2 */
-const VERSION = 'cermat-v2';
+const VERSION = 'cermat-v3';
 const ASSETS = ['./', './index.html', './manifest.json',
                 './icon-192.png', './icon-512.png', './icon-maskable-512.png',
                 './apple-touch-icon.png'];
